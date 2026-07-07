@@ -5,8 +5,10 @@ import { sessionCookieOptions } from "@/lib/cookies";
 import { createSessionToken, sessionCookieName } from "@/lib/session";
 import { registerSchema } from "@/lib/validations";
 
+// Endpoint para registrar un nuevo usuario en TrackBag.
 export async function POST(request: Request) {
   try {
+    // Parsea el cuerpo de la peticion y valida los datos del formulario de registro.
     const body = await request.json().catch(() => null);
     const parsed = registerSchema.safeParse(body);
 
